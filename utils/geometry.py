@@ -26,7 +26,7 @@ def interpolate_points(points: np.ndarray, method: str = 'linear') -> np.ndarray
     df_interp = df.interpolate(method=method, axis=0, limit_direction='both')
     
     # Fill any remaining NaNs (e.g., at the very start/end)
-    df_interp = df_interp.fillna(method='bfill').fillna(method='ffill')
+    df_interp = df_interp.bfill().ffill()
     
     return df_interp.to_numpy()
 
